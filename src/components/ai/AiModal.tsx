@@ -38,6 +38,17 @@ export function AiModal({ isOpen, onClose }: { isOpen: boolean; onClose: () => v
     chatBottomRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages]);
 
+  useEffect(() => {
+    (window as any).onAndroidVoiceResult = (spokenText: string) => {
+      if (spokenText && spokenText.trim()) {
+        handleSendMessage(spokenText.trim());
+      }
+    };
+    return () => {
+      delete (window as any).onAndroidVoiceResult;
+    };
+  });
+
   // Voice speech setup
   const toggleSpeech = () => {
     if (typeof window !== 'undefined' && window.AndroidApp?.startVoice) {

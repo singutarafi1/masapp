@@ -17,6 +17,7 @@ import {
 import { useAuth } from '../context/AuthContext';
 import { useSettings } from '../context/SettingsContext';
 import { MainTab } from './BottomNav';
+import { PWAInstallButton } from './PWAInstallButton';
 
 export type AdminViewType = 'executive' | 'wallet' | 'audit_logs' | 'categories' | 'archive' | 'settings' | null;
 
@@ -261,6 +262,8 @@ export function NavigationDrawer({
 
         {/* Bottom Utility Controls (Clean & Minimal: Add Staff & Logout) */}
         <div className="p-4 border-t border-slate-100 dark:border-slate-800 space-y-2 bg-slate-50/80 dark:bg-slate-900/80">
+          <PWAInstallButton />
+
           {isAdmin && (
             <button
               onClick={() => {

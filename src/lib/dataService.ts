@@ -16,6 +16,7 @@ import {
   logActivity,
 } from './firebase';
 import { ProductItem, RepairItem, TransactionItem, DebtItem } from '../types';
+import { resolveFlexibleTimestamp } from './backupService';
 
 // Helper for ISO timestamp history
 function createHistoryLog(msg: string, by: string) {
@@ -993,6 +994,42 @@ export async function saveCategorySettings(categories: Record<string, string[]>,
   await logActivity(actorName, 'Update Categories', 'Settings updated');
 }
 
+function getArchiveRecordMillis(data: Record<string, any>): number {
+  const candidates = [
+    data.exactDate,
+    data.timestamp,
+    data.createdAt,
+    data.date,
+    data.sellDate,
+    data.updatedAt,
+  ];
+  for (const c of candidates) {
+    const d = resolveFlexibleTimestamp(c);
+    if (d) return d.getTime();
+  }
+  return 0;
+}
+
+export async function countArchiveByDateRange(
+  targetCollection: 'transactions' | 'repairs' | 'products' | 'debts' | 'activity_logs',
+  startDate: Date,
+  endDate: Date
+): Promise<number> {
+  const snap = await getDocs(collection(db, targetCollection));
+  const startTs = startDate.getTime();
+  const endTs = endDate.getTime();
+  let matched = 0;
+
+  snap.forEach((docItem) => {
+    const ts = getArchiveRecordMillis(docItem.data());
+    if (ts > 0 && ts >= startTs && ts <= endTs) {
+      matched++;
+    }
+  });
+
+  return matched;
+}
+
 export async function archiveDeleteByDateRange(
   targetCollection: 'transactions' | 'repairs' | 'products' | 'debts' | 'activity_logs',
   startDate: Date,
@@ -1001,36 +1038,35 @@ export async function archiveDeleteByDateRange(
 ): Promise<number> {
   const colRef = collection(db, targetCollection);
   const snap = await getDocs(colRef);
-  let deletedCount = 0;
 
-  const batch = writeBatch(db);
   const startTs = startDate.getTime();
   const endTs = endDate.getTime();
+  const refsToDelete: any[] = [];
 
   snap.forEach((docItem) => {
-    const data = docItem.data();
-    const itemDate = data.date || data.exactDate || data.timestamp || data.createdAt || data.updatedAt;
-    let ts = 0;
-    if (itemDate && typeof itemDate.toDate === 'function') {
-      ts = itemDate.toDate().getTime();
-    } else if (itemDate instanceof Date) {
-      ts = itemDate.getTime();
-    } else if (typeof itemDate === 'string') {
-      const parsed = new Date(itemDate).getTime();
-      ts = isNaN(parsed) ? 0 : parsed;
-    }
-
-    if (ts >= startTs && ts <= endTs) {
-      batch.delete(docItem.ref);
-      deletedCount++;
+    const ts = getArchiveRecordMillis(docItem.data());
+    if (ts > 0 && ts >= startTs && ts <= endTs) {
+      refsToDelete.push(docItem.ref);
     }
   });
 
-  if (deletedCount > 0) {
+  // Chunk commits at 400 to respect Firestore's 500-operation writeBatch limit
+  const BATCH_LIMIT = 400;
+  for (let i = 0; i < refsToDelete.length; i += BATCH_LIMIT) {
+    const chunk = refsToDelete.slice(i, i + BATCH_LIMIT);
+    const batch = writeBatch(db);
+    chunk.forEach((ref) => batch.delete(ref));
     await batch.commit();
-    await logActivity(actorName, `Archive Clean [${targetCollection}]`, `${deletedCount} records deleted`);
   }
 
-  return deletedCount;
+  if (refsToDelete.length > 0) {
+    await logActivity(
+      actorName,
+      `Archive Clean [${targetCollection}]`,
+      `${refsToDelete.length} records deleted (${startDate.toISOString().slice(0, 10)} ~ ${endDate.toISOString().slice(0, 10)})`
+    );
+  }
+
+  return refsToDelete.length;
 }
 

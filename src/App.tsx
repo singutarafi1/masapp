@@ -21,6 +21,7 @@ import { RegisterModal } from './components/auth/RegisterModal';
 import { db, collection, onSnapshot } from './lib/firebase';
 import { Loader2 } from 'lucide-react';
 import { useBackHandler } from './lib/backNavigation';
+import { OfflineIndicator } from './components/OfflineIndicator';
 
 function AppContent() {
   const { user, isAdmin, isLoading } = useAuth();
@@ -170,6 +171,8 @@ function AppContent() {
       {isRegisterOpen && (
         <RegisterModal onClose={() => setIsRegisterOpen(false)} />
       )}
+
+      <OfflineIndicator />
     </div>
   );
 }

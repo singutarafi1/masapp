@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Offline - Mobile ANSWER Pro</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 24px;
+      text-align: center;
+    }
+    .card {
+      max-width: 360px;
+      width: 100%;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 24px;
+      padding: 28px 20px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+    }
+    .badge {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 16px;
+      border-radius: 18px;
+      background: rgba(245, 158, 11, 0.16);
+      color: #fbbf24;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+    }
+    h1 { font-size: 18px; margin: 0 0 8px; }
+    p { font-size: 13px; color: #94a3b8; line-height: 1.6; margin: 0 0 20px; }
+    button {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 13px 16px;
+      background: #4f46e5;
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    button:active { opacity: 0.85; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="badge">📡</div>
+    <h1>အင်တာနက် ချိတ်ဆက်မှု မရှိပါ</h1>
+    <p>
+      ပထမဆုံးအကြိမ် App ဖွင့်ရန် (သို့) Cache မရှိသေးသည့်အတွက် အင်တာနက် ချိတ်ဆက်မှု လိုအပ်နေပါသည်။<br />
+      Wi-Fi သို့မဟုတ် Mobile Data ဖွင့်ပြီး ထပ်မံကြိုးစားကြည့်ပါ။
+    </p>
+    <button onclick="if (window.AndroidApp && window.AndroidApp.reloadApp) { window.AndroidApp.reloadApp(); }">
+      ပြန်လည်ချိတ်ဆက်မည် (Retry)
+    </button>
+  </div>
+</body>
+</html>

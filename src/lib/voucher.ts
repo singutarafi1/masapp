@@ -6,6 +6,9 @@ declare global {
       saveVoucherBase64?: (base64DataUrl: string, fileName: string) => void;
       saveVoucherImage?: () => void;
       saveCsvFile?: (csvContent: string, fileName: string) => void;
+      saveBackupFile?: (content: string, fileName: string, mimeType: string) => void;
+      shareTextOrFile?: (content: string, fileName: string, mimeType: string) => void;
+      copyToClipboard?: (text: string) => void;
       reloadApp?: () => void;
       showToast?: (msg: string) => void;
       startVoice?: () => void;
