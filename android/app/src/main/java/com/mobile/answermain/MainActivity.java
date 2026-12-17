@@ -1,4 +1,4 @@
-package com.my.mobileanswer;
+package com.mobile.answermain;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;

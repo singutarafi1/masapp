@@ -1,4 +1,4 @@
-package com.my.mobileanswer;
+package com.mobile.answermain;
 
 import android.content.ClipData;
 import android.content.ClipboardManager;

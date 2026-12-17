@@ -3,11 +3,11 @@ plugins {
 }
 
 android {
-    namespace 'com.my.mobileanswer'
+    namespace 'com.mobile.answermain'
     compileSdk 35
 
     defaultConfig {
-        applicationId "com.my.mobileanswer"
+        applicationId "com.mobile.answermain"
         minSdk 24
         targetSdk 35
         versionCode 1
