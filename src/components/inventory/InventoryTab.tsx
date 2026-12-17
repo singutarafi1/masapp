@@ -379,7 +379,7 @@ export function InventoryTab() {
     return (
       <div
         key={p.id}
-        className={`relative bg-white dark:bg-slate-900 border rounded-2xl p-4 shadow-sm hover:shadow-md transition-all ${
+        className={`relative bg-white dark:bg-slate-900 border rounded-2xl p-3.5 sm:p-4 shadow-2xs transition-all ${
           isSold
             ? 'border-rose-200 dark:border-rose-900/50 bg-rose-50/20 dark:bg-rose-950/10'
             : isOut
@@ -387,29 +387,29 @@ export function InventoryTab() {
             : 'border-slate-200/80 dark:border-slate-800'
         }`}
       >
-        {/* Row 1: Title and Status */}
+        {/* Row 1: Title, Category & Status */}
         <div className="flex items-start justify-between gap-2">
           <div className="min-w-0 flex-1">
-            <div className="flex items-center gap-2 flex-wrap">
-              <h4 className="font-bold text-sm text-slate-900 dark:text-white truncate">
+            <div className="flex items-center gap-1.5 flex-wrap">
+              <h4 className="font-extrabold text-sm text-slate-900 dark:text-white truncate">
                 {p.name}
               </h4>
-              <span className="text-[10px] px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 font-semibold">
+              <span className="text-[10px] px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 font-semibold whitespace-nowrap">
                 {p.category}
               </span>
             </div>
-            <div className="flex items-center gap-2 text-xs text-slate-500 mt-1">
-              <span>📦 လက်ကျန်: <b className="text-slate-800 dark:text-slate-200">{p.amount}</b> ခု</span>
+            <div className="flex items-center gap-2 text-xs text-slate-500 mt-1 tabular-nums">
+              <span>လက်ကျန်: <b className="text-slate-900 dark:text-white font-extrabold">{p.amount}</b> ခု</span>
               {p.sellDate && (
-                <span className="text-rose-500 font-medium">· 📅 {p.sellDate}</span>
+                <span className="text-rose-500 font-medium">· {p.sellDate}</span>
               )}
             </div>
           </div>
 
-          {/* Status Badge */}
-          <div className="flex items-center gap-1.5 shrink-0">
+          {/* Right: Status Badge + Admin Edit/Delete Icons */}
+          <div className="flex items-center gap-1 shrink-0">
             <span
-              className={`text-[11px] font-bold px-2.5 py-1 rounded-lg ${
+              className={`text-[11px] font-bold px-2.5 py-1 rounded-lg whitespace-nowrap ${
                 isSold
                   ? 'bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300'
                   : isOut
@@ -420,55 +420,32 @@ export function InventoryTab() {
               {p.status}
             </span>
 
-            {/* Admin 3-dot dropdown menu */}
-            {isAdmin && (
-              <div className="relative">
-                <button
-                  onClick={() =>
-                    setOpenActionId(openActionId === p.id ? null : p.id)
-                  }
-                  className="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
-                >
-                  <MoreVertical className="w-4 h-4" />
-                </button>
+            {isAdmin && !isSold && (
+              <button
+                type="button"
+                onClick={() => handleOpenEdit(p)}
+                className="w-8 h-8 rounded-lg text-slate-500 hover:text-indigo-600 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center transition-colors"
+                title="အချက်အလက် ပြင်မည်"
+              >
+                <Edit2 className="w-3.5 h-3.5" />
+              </button>
+            )}
 
-                {openActionId === p.id && (
-                  <div className="absolute right-0 top-full mt-1 w-44 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-xl z-20 py-1 overflow-hidden">
-                    {!isSold ? (
-                      <>
-                        <button
-                          onClick={() => handleOpenEdit(p)}
-                          className="w-full text-left px-3 py-2 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 flex items-center gap-2"
-                        >
-                          <Edit2 className="w-3.5 h-3.5 text-indigo-500" />
-                          <span>အချက်အလက် ပြင်မည်</span>
-                        </button>
-                        <button
-                          onClick={() => handleDeleteProduct(p)}
-                          className="w-full text-left px-3 py-2 text-xs font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 flex items-center gap-2"
-                        >
-                          <Trash2 className="w-3.5 h-3.5" />
-                          <span>အပြီးဖျက်မည်</span>
-                        </button>
-                      </>
-                    ) : (
-                      <button
-                        onClick={() => handleDeleteProduct(p)}
-                        className="w-full text-left px-3 py-2 text-xs font-semibold text-amber-600 dark:text-amber-400 hover:bg-amber-50 dark:hover:bg-amber-950/40 flex items-center gap-2"
-                      >
-                        <RotateCcw className="w-3.5 h-3.5" />
-                        <span>မှားရောင်းမိ၍ ၁ ခု ပြန်ဖျက်</span>
-                      </button>
-                    )}
-                  </div>
-                )}
-              </div>
+            {isAdmin && (
+              <button
+                type="button"
+                onClick={() => handleDeleteProduct(p)}
+                className="w-8 h-8 rounded-lg text-rose-500 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/50 flex items-center justify-center transition-colors"
+                title={isSold ? 'မှားရောင်းမိ၍ ၁ ခု ပြန်ဖြုတ်မည်' : 'အပြီးဖျက်မည်'}
+              >
+                {isSold ? <RotateCcw className="w-3.5 h-3.5" /> : <Trash2 className="w-3.5 h-3.5" />}
+              </button>
             )}
           </div>
         </div>
 
-        {/* Row 2: Price Grid & Quick Sell Action */}
-        <div className="mt-3 pt-3 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between gap-2">
+        {/* Row 2: Price Grid & Sell Action */}
+        <div className="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between gap-2">
           <div className="flex items-center gap-3 text-xs">
             {isAdmin && (
               <>
@@ -489,34 +466,29 @@ export function InventoryTab() {
             </div>
           </div>
 
-          <div className="flex items-center gap-1.5">
-            {isAdmin && (
-              <button
-                type="button"
-                onClick={() => handleDeleteProduct(p)}
-                className="min-h-[42px] px-2.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/50 dark:hover:bg-rose-900/50 text-rose-600 dark:text-rose-400 text-xs font-bold flex items-center gap-1 transition-all active:scale-95"
-                title={isSold ? 'မှားရောင်းမိ၍ ၁ ခု ပြန်ဖြုတ်မည်' : 'ပစ္စည်းစာရင်း ဖျက်မည်'}
-              >
-                {isSold ? <RotateCcw className="w-3.5 h-3.5" /> : <Trash2 className="w-3.5 h-3.5" />}
-                <span className="hidden sm:inline">{isSold ? 'ပြန်ဖြုတ်' : 'ဖျက်မည်'}</span>
-              </button>
-            )}
-
-            {!isSold && !isOut && (
-              <button
-                onClick={() => handleOpenSell(p)}
-                className="flex items-center gap-2 min-h-[42px] px-4 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/60 dark:hover:bg-indigo-900/60 text-indigo-600 dark:text-indigo-400 text-xs font-bold transition-all active:scale-95 shadow-sm"
-              >
-                <ShoppingCart className="w-4 h-4" />
-                <span>ရောင်းမည်</span>
-              </button>
-            )}
-          </div>
+          {!isSold && !isOut ? (
+            <button
+              onClick={() => handleOpenSell(p)}
+              className="flex items-center gap-1.5 min-h-[40px] px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition-all active:scale-95 shadow-xs whitespace-nowrap"
+            >
+              <ShoppingCart className="w-3.5 h-3.5" />
+              <span>ရောင်းမည်</span>
+            </button>
+          ) : isSold && isAdmin ? (
+            <button
+              type="button"
+              onClick={() => handleDeleteProduct(p)}
+              className="flex items-center gap-1.5 min-h-[38px] px-3 py-1.5 rounded-xl bg-rose-50 dark:bg-rose-950/50 text-rose-600 dark:text-rose-400 text-xs font-bold transition-all active:scale-95 whitespace-nowrap"
+            >
+              <RotateCcw className="w-3.5 h-3.5" />
+              <span>၁ ခု ပြန်ဖြုတ်မည်</span>
+            </button>
+          ) : null}
         </div>
 
         {/* Row 3: History Accordion (Option Kh) */}
         {p.history && p.history.length > 0 && (
-          <div className="mt-3 pt-2 border-t border-slate-100 dark:border-slate-800/80">
+          <div className="mt-2.5 pt-2 border-t border-slate-100 dark:border-slate-800/80">
             <button
               onClick={() =>
                 setExpandedHistoryIds((prev) => ({
@@ -526,8 +498,8 @@ export function InventoryTab() {
               }
               className="flex items-center gap-1.5 text-[11px] font-bold text-indigo-600 dark:text-indigo-400 hover:underline"
             >
-              <History className="w-3.5 h-3.5" />
-              <span>🕒 မှတ်တမ်း ({p.history.length} ခု)</span>
+              <History className="w-3.5 h-3.5 shrink-0" />
+              <span>မှတ်တမ်း ({p.history.length} ခု)</span>
               <ChevronDown
                 className={`w-3.5 h-3.5 transition-transform duration-200 ${
                   expandedHistoryIds[p.id] ? 'rotate-180' : ''
@@ -625,40 +597,11 @@ export function InventoryTab() {
   };
 
   return (
-    <div className="pb-36">
-      {/* Top Controls & KPI Bar */}
-      <div className="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-3.5 py-3.5 sm:px-6 sticky top-0 z-20 shadow-2xs">
+    <div className="pb-28">
+      {/* Clean Filter & Search Toolbar (Matches RepairTab, no clipped sticky KPI boxes) */}
+      <div className="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-3.5 py-3 sm:px-6">
         <div className="max-w-5xl mx-auto space-y-2.5">
-          {/* Quick Metrics + Add Product CTA in one sleek mobile row */}
-          <div className="grid grid-cols-3 gap-2">
-            <div className="px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200/60 dark:border-slate-700/60 min-w-0">
-              <span className="text-[10px] font-semibold text-slate-500 dark:text-slate-400 block truncate">
-                စုစုပေါင်းအရေအတွက်
-              </span>
-              <span className="text-sm sm:text-base font-black text-slate-900 dark:text-white tabular-nums block truncate">
-                {stats.totalItemsCount.toLocaleString()} ခု
-              </span>
-            </div>
-
-            <div className="px-3 py-2 rounded-xl bg-rose-50/60 dark:bg-rose-950/40 border border-rose-200/60 dark:border-rose-800/60 min-w-0">
-              <span className="text-[10px] font-semibold text-rose-600 dark:text-rose-400 block truncate">
-                လက်ကျန်ပြတ်
-              </span>
-              <span className="text-sm sm:text-base font-black text-rose-600 dark:text-rose-400 tabular-nums block truncate">
-                {stats.outOfStockCount} မျိုး
-              </span>
-            </div>
-
-            <button
-              onClick={handleOpenAdd}
-              className={`min-h-[46px] flex items-center justify-center gap-1.5 px-3 py-2 ${themeConfig.primaryBg} ${themeConfig.primaryHover} text-white text-xs font-extrabold rounded-xl shadow-sm active:scale-95 transition-all`}
-            >
-              <Plus className="w-4 h-4 shrink-0" />
-              <span className="truncate">{t('ပစ္စည်းသစ်', 'Add Item')}</span>
-            </button>
-          </div>
-
-          {/* Search & View Mode Controls */}
+          {/* Search + Sort + View Mode + Add Product CTA in one sleek row */}
           <div className="flex items-center gap-1.5">
             <div className="relative flex-1 min-w-0">
               <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
@@ -683,7 +626,7 @@ export function InventoryTab() {
             <div className="relative shrink-0">
               <button
                 onClick={() => setShowSortMenu(!showSortMenu)}
-                className={`min-h-[44px] min-w-[44px] px-2.5 rounded-xl border flex items-center justify-center transition-colors ${
+                className={`min-h-[44px] min-w-[42px] px-2.5 rounded-xl border flex items-center justify-center transition-colors ${
                   showSortMenu
                     ? 'bg-indigo-50 dark:bg-indigo-950 border-indigo-500 text-indigo-600'
                     : 'bg-slate-100 dark:bg-slate-800 border-slate-200/60 dark:border-slate-700 text-slate-600 dark:text-slate-300'
@@ -745,7 +688,7 @@ export function InventoryTab() {
                   viewMode === 'list' ? 'compact' : viewMode === 'compact' ? 'grouped' : 'list'
                 )
               }
-              className={`min-h-[44px] px-3 py-2 rounded-xl border flex items-center justify-center transition-colors shrink-0 text-xs font-bold gap-1 ${
+              className={`min-h-[44px] px-2.5 py-2 rounded-xl border flex items-center justify-center transition-colors shrink-0 text-xs font-bold whitespace-nowrap ${
                 viewMode !== 'list'
                   ? 'bg-indigo-600 text-white border-indigo-600 shadow-xs'
                   : 'bg-slate-100 dark:bg-slate-800 border-slate-200/60 dark:border-slate-700 text-slate-700 dark:text-slate-300'
@@ -759,6 +702,15 @@ export function InventoryTab() {
                   ? '⚡ ကျဉ်း'
                   : '🗂️ အုပ်စု'}
               </span>
+            </button>
+
+            {/* Add Product CTA */}
+            <button
+              onClick={handleOpenAdd}
+              className={`min-h-[44px] flex items-center justify-center gap-1 px-3 py-2 ${themeConfig.primaryBg} ${themeConfig.primaryHover} text-white text-xs font-extrabold rounded-xl shadow-xs active:scale-95 transition-all shrink-0 whitespace-nowrap`}
+            >
+              <Plus className="w-4 h-4 shrink-0" />
+              <span>{t('ပစ္စည်းသစ်', 'Add')}</span>
             </button>
           </div>
 
@@ -775,9 +727,9 @@ export function InventoryTab() {
                       setShowSoldHistory(false);
                       setActiveCategory(cat);
                     }}
-                    className={`min-h-[36px] px-3 py-1.5 rounded-xl text-xs font-bold shrink-0 transition-all ${
+                    className={`min-h-[36px] px-3.5 py-1.5 rounded-xl text-xs font-bold shrink-0 whitespace-nowrap transition-all ${
                       isActive
-                        ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900 shadow-sm'
+                        ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900 shadow-xs'
                         : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700'
                     }`}
                   >
@@ -789,9 +741,9 @@ export function InventoryTab() {
             {/* Separate Sold History / Rollback trigger button */}
             <button
               onClick={() => setShowSoldHistory(!showSoldHistory)}
-              className={`min-h-[36px] px-3 py-1.5 rounded-xl text-xs font-bold shrink-0 transition-all flex items-center gap-1.5 ${
+              className={`min-h-[36px] px-3.5 py-1.5 rounded-xl text-xs font-bold shrink-0 whitespace-nowrap transition-all flex items-center gap-1.5 ${
                 showSoldHistory
-                  ? 'bg-rose-600 text-white shadow-md'
+                  ? 'bg-rose-600 text-white shadow-xs'
                   : 'bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 border border-rose-200/60 dark:border-rose-900/40 hover:bg-rose-100'
               }`}
             >

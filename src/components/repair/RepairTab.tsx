@@ -335,14 +335,14 @@ export function RepairTab() {
 
           {/* Search & Action Bar */}
           <div className="flex items-center gap-2">
-            <div className="relative flex-1">
+            <div className="relative flex-1 min-w-0">
               <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="🔍 အမည်၊ ဖုန်း၊ ပြေစာအမှတ်..."
-                className="w-full pl-9 pr-9 py-2.5 min-h-[46px] bg-slate-100 dark:bg-slate-800 border border-transparent dark:border-slate-700/70 rounded-xl text-sm outline-none focus:bg-white dark:focus:bg-slate-900 focus:border-indigo-500 text-slate-900 dark:text-white transition-all"
+                placeholder="အမည်၊ ဖုန်း၊ ပြေစာအမှတ် ရှာရန်..."
+                className="w-full pl-9 pr-9 py-2.5 min-h-[44px] bg-slate-100 dark:bg-slate-800 border border-transparent dark:border-slate-700/70 rounded-xl text-xs sm:text-sm outline-none focus:bg-white dark:focus:bg-slate-900 focus:border-indigo-500 text-slate-900 dark:text-white transition-all"
               />
               {searchQuery && (
                 <button
@@ -355,10 +355,10 @@ export function RepairTab() {
             </div>
 
             {/* Sort Menu Trigger */}
-            <div className="relative">
+            <div className="relative shrink-0">
               <button
                 onClick={() => setShowSortMenu(!showSortMenu)}
-                className={`min-h-[46px] px-3 rounded-xl border flex items-center justify-center transition-colors ${
+                className={`min-h-[44px] px-3 rounded-xl border flex items-center justify-center transition-colors ${
                   showSortMenu
                     ? 'bg-blue-50 dark:bg-blue-950 border-blue-500 text-blue-600'
                     : 'bg-slate-100 dark:bg-slate-800 border-slate-200/60 dark:border-slate-700 text-slate-600 dark:text-slate-300'
@@ -416,10 +416,10 @@ export function RepairTab() {
             {/* Quick Add Repair */}
             <button
               onClick={handleOpenNew}
-              className="min-h-[46px] flex items-center gap-1.5 px-4 py-2.5 bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold rounded-xl shadow-md shadow-blue-600/20 active:scale-95 transition-all shrink-0"
+              className="min-h-[44px] flex items-center gap-1.5 px-3.5 py-2 bg-blue-600 hover:bg-blue-500 text-white text-xs font-extrabold rounded-xl shadow-xs active:scale-95 transition-all shrink-0 whitespace-nowrap"
             >
-              <Plus className="w-4 h-4" />
-              <span>+ အပ်ဖုန်းသစ်</span>
+              <Plus className="w-4 h-4 shrink-0" />
+              <span>အပ်ဖုန်းသစ်</span>
             </button>
           </div>
 
@@ -571,8 +571,8 @@ export function RepairTab() {
                         }}
                         className="flex items-center gap-1.5 text-[11px] font-bold text-blue-600 dark:text-blue-400 hover:underline"
                       >
-                        <History className="w-3.5 h-3.5" />
-                        <span>🕒 မှတ်တမ်း ({r.history.length} ခု)</span>
+                        <History className="w-3.5 h-3.5 shrink-0" />
+                        <span>မှတ်တမ်း ({r.history.length} ခု)</span>
                         <ChevronDown
                           className={`w-3.5 h-3.5 transition-transform duration-200 ${
                             expandedHistoryIds[r.id] ? 'rotate-180' : ''

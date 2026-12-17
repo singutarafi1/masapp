@@ -331,7 +331,7 @@ export function DebtTab() {
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="🔍 ဝယ်သူအမည် / ပစ္စည်း / ဖုန်းဖြင့် ရှာရန်..."
+                placeholder="ဝယ်သူအမည် / ပစ္စည်း / ဖုန်းဖြင့် ရှာရန်..."
                 className="w-full pl-9 pr-9 py-2.5 min-h-[46px] bg-slate-100 dark:bg-slate-800 border border-transparent dark:border-slate-700/70 rounded-xl text-sm outline-none focus:bg-white dark:focus:bg-slate-900 focus:border-indigo-500 text-slate-900 dark:text-white transition-all"
               />
               {searchQuery && (
@@ -572,8 +572,8 @@ export function DebtTab() {
                                 }
                                 className="flex items-center gap-1.5 text-[11px] font-bold text-amber-600 dark:text-amber-400 hover:underline"
                               >
-                                <History className="w-3.5 h-3.5" />
-                                <span>🕒 မှတ်တမ်း ({d.history.length} ခု)</span>
+                                <History className="w-3.5 h-3.5 shrink-0" />
+                                <span>မှတ်တမ်း ({d.history.length} ခု)</span>
                                 <ChevronDown
                                   className={`w-3.5 h-3.5 transition-transform duration-200 ${
                                     expandedHistoryIds[d.id] ? 'rotate-180' : ''

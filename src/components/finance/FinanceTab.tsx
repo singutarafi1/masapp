@@ -452,35 +452,34 @@ export function FinanceTab() {
   const todayNet = todayDayObj.inc - todayDayObj.exp;
 
   return (
-    <div className="pb-36">
-      {/* Top Month Selector & Aggregate KPI Cards */}
-      <div className="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-4 py-4 sm:px-6">
-        <div className="max-w-5xl mx-auto space-y-3.5">
-          {/* Month Input & Quick Action buttons */}
-          <div className="flex items-center justify-between gap-3 flex-wrap">
-            <div className="relative">
+    <div className="pb-28">
+      {/* Top Month Selector & Quick Action Buttons */}
+      <div className="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-3.5 py-3 sm:px-6">
+        <div className="max-w-5xl mx-auto">
+          <div className="flex items-center justify-between gap-2">
+            <div className="relative flex-1 sm:flex-initial sm:min-w-[170px]">
               <input
                 type="month"
                 value={selectedMonth}
                 onChange={(e) => setSelectedMonth(e.target.value)}
-                className="min-h-[46px] px-4 py-2.5 bg-slate-100 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 rounded-xl text-xs font-bold text-slate-900 dark:text-white outline-none focus:border-indigo-500"
+                className="w-full min-h-[44px] px-3 py-2 bg-slate-100 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 rounded-xl text-xs font-extrabold text-slate-900 dark:text-white outline-none focus:border-indigo-500"
               />
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1.5 shrink-0">
               <button
                 onClick={() => handleOpenAddTx('ဝင်ငွေ')}
-                className="min-h-[46px] flex items-center gap-1.5 px-4 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold rounded-xl shadow-sm active:scale-95 transition-all"
+                className="min-h-[44px] flex items-center gap-1 px-3.5 py-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold rounded-xl shadow-xs active:scale-95 transition-all whitespace-nowrap"
               >
-                <Plus className="w-4 h-4" />
-                <span>+ ဝင်ငွေ</span>
+                <Plus className="w-4 h-4 shrink-0" />
+                <span>ဝင်ငွေ</span>
               </button>
               <button
                 onClick={() => handleOpenAddTx('ထွက်ငွေ')}
-                className="min-h-[46px] flex items-center gap-1.5 px-4 py-2.5 bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold rounded-xl shadow-sm active:scale-95 transition-all"
+                className="min-h-[44px] flex items-center gap-1 px-3.5 py-2 bg-rose-600 hover:bg-rose-500 text-white text-xs font-extrabold rounded-xl shadow-xs active:scale-95 transition-all whitespace-nowrap"
               >
-                <Minus className="w-4 h-4" />
-                <span>- ထွက်ငွေ</span>
+                <Minus className="w-4 h-4 shrink-0" />
+                <span>ထွက်ငွေ</span>
               </button>
             </div>
           </div>
@@ -488,7 +487,7 @@ export function FinanceTab() {
       </div>
 
       {/* Daily Summary Cards */}
-      <div className="max-w-5xl mx-auto px-4 py-4 sm:px-6">
+      <div className="max-w-5xl mx-auto px-3.5 py-3.5 sm:px-6">
         {loading ? (
           <div className="flex flex-col items-center justify-center py-16 gap-3 text-slate-400">
             <div className="w-8 h-8 border-3 border-indigo-600 border-t-transparent rounded-full animate-spin" />
@@ -505,7 +504,7 @@ export function FinanceTab() {
             </p>
           </div>
         ) : (
-          <div className="space-y-3">
+          <div className="space-y-2.5">
             {sortedDates.map((date) => {
               const day = groupedDays[date];
               const net = day.inc - day.exp;
@@ -516,45 +515,63 @@ export function FinanceTab() {
                 <div
                   key={date}
                   onClick={() => setActiveDayDate(date)}
-                  className="cursor-pointer bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-sm hover:shadow-md transition-all active:scale-[0.99] flex items-center justify-between gap-3"
+                  className="cursor-pointer bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-3.5 sm:p-4 shadow-2xs hover:shadow-md transition-all active:scale-[0.99]"
                 >
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-center gap-2 mb-1">
-                      <span className="text-sm font-black text-slate-900 dark:text-white">
+                  {/* Top Row: Date + Net Profit + Chevron */}
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-2 min-w-0">
+                      <span className="text-sm font-black text-slate-900 dark:text-white tabular-nums">
                         📅 {date}
                       </span>
-                      <span className="text-xs text-slate-400">· {day.logs.length} စာရင်း</span>
-                    </div>
-
-                    <div className="flex items-center gap-3 text-xs">
-                      <span className="text-emerald-600 font-semibold tabular-nums">
-                        ဝင်: +{day.inc.toLocaleString()} Ks
-                      </span>
-                      <span className="text-slate-300 dark:text-slate-700">|</span>
-                      <span className="text-rose-600 font-semibold tabular-nums">
-                        ထွက်: -{day.exp.toLocaleString()} Ks
+                      <span className="text-xs font-semibold text-slate-400 whitespace-nowrap">
+                        · {day.logs.length} စာရင်း
                       </span>
                     </div>
 
-                    {(day.xOut > 0 || day.xIn > 0) && (
-                      <div className="mt-1.5 text-[11px] text-slate-500 font-medium">
-                        {day.xOut > 0 && <span className="mr-2">🌙 အပ်ငွေ: -{day.xOut.toLocaleString()}</span>}
-                        {day.xIn > 0 && <span className="mr-2">💼 ထည့်ငွေ: +{day.xIn.toLocaleString()}</span>}
-                        <b className="text-slate-800 dark:text-slate-200">ဆိုင်လက်ကျန်: {tillBal.toLocaleString()} Ks</b>
-                      </div>
-                    )}
+                    <div className="flex items-center gap-1.5 shrink-0">
+                      <span
+                        className={`text-sm sm:text-base font-black tabular-nums whitespace-nowrap ${
+                          isPositive ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'
+                        }`}
+                      >
+                        {isPositive ? '+' : ''}{net.toLocaleString()} Ks
+                      </span>
+                      <ChevronRight className="w-4 h-4 text-slate-400" />
+                    </div>
                   </div>
 
-                  <div className="flex items-center gap-3 shrink-0">
-                    <span
-                      className={`text-sm sm:text-base font-black tabular-nums ${
-                        isPositive ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'
-                      }`}
-                    >
-                      {isPositive ? '+' : ''}{net.toLocaleString()} Ks
+                  {/* Middle Row: Income & Expense */}
+                  <div className="flex items-center gap-3 text-xs mt-1.5 tabular-nums flex-wrap">
+                    <span className="text-emerald-600 dark:text-emerald-400 font-bold whitespace-nowrap">
+                      ဝင်: +{day.inc.toLocaleString()} Ks
                     </span>
-                    <ChevronRight className="w-5 h-5 text-slate-400" />
+                    <span className="text-slate-300 dark:text-slate-700">|</span>
+                    <span className="text-rose-600 dark:text-rose-400 font-bold whitespace-nowrap">
+                      ထွက်: -{day.exp.toLocaleString()} Ks
+                    </span>
                   </div>
+
+                  {/* Bottom Row: Handover / OwnerFund / Till Balance (Each item stays on a single line) */}
+                  {(day.xOut > 0 || day.xIn > 0) && (
+                    <div className="mt-2 pt-2 border-t border-slate-100 dark:border-slate-800/80 flex items-center flex-wrap gap-x-3 gap-y-1 text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">
+                      {day.xOut > 0 && (
+                        <span className="inline-flex items-center gap-1 whitespace-nowrap font-semibold">
+                          <span>🌙 အပ်ငွေ:</span>
+                          <b className="text-slate-700 dark:text-slate-300">-{day.xOut.toLocaleString()}</b>
+                        </span>
+                      )}
+                      {day.xIn > 0 && (
+                        <span className="inline-flex items-center gap-1 whitespace-nowrap font-semibold">
+                          <span>💼 ထည့်ငွေ:</span>
+                          <b className="text-indigo-600 dark:text-indigo-400">+{day.xIn.toLocaleString()}</b>
+                        </span>
+                      )}
+                      <span className="inline-flex items-center gap-1 whitespace-nowrap font-bold text-slate-800 dark:text-slate-200 ml-auto">
+                        <span>ဆိုင်လက်ကျန်:</span>
+                        <span>{tillBal.toLocaleString()} Ks</span>
+                      </span>
+                    </div>
+                  )}
                 </div>
               );
             })}
@@ -658,8 +675,8 @@ export function FinanceTab() {
                         }
                         className="flex items-center gap-1.5 text-[11px] font-bold text-indigo-600 dark:text-indigo-400 hover:underline"
                       >
-                        <History className="w-3.5 h-3.5" />
-                        <span>🕒 မှတ်တမ်း ({count} ခု)</span>
+                        <History className="w-3.5 h-3.5 shrink-0" />
+                        <span>မှတ်တမ်း ({count} ခု)</span>
                         <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${isExpanded ? 'rotate-180' : ''}`} />
                       </button>
 
